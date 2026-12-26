@@ -1,0 +1,1 @@
+{"name":"channel-counter","private":true,"type":"module","scripts":{"test":"node --test test/core.test.js","e2e":"node test/e2e.js"}}

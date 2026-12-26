@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://www.googleapis.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4ef">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171a">
+<title>채널 카운터</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stats" hidden>
+  <header>
+    <h1 id="title"></h1>
+    <button id="open-settings" type="button">설정</button>
+  </header>
+  <button id="refresh" type="button"><span id="when"></span><span>새로고침</span></button>
+  <p id="error" role="alert" hidden></p>
+  <section class="total">
+    <h2>총 조회수</h2>
+    <p class="num" id="views"></p>
+    <p class="delta" id="views-delta"></p>
+  </section>
+  <section class="total">
+    <h2>구독자</h2>
+    <p class="num" id="subs"></p>
+    <p class="delta" id="subs-delta"></p>
+  </section>
+  <section>
+    <h2>최근 영상</h2>
+    <ul id="videos"></ul>
+  </section>
+</main>
+
+<main id="setup" hidden>
+  <h1>채널 연결</h1>
+  <form id="form">
+    <label for="channel">채널 이름, @핸들 또는 주소</label>
+    <input id="channel" required autocomplete="off" autocapitalize="off">
+    <label for="key">Google API 키</label>
+    <input id="key" type="password" required autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="hint">키는 이 폰에만 저장됩니다.</p>
+    <p id="setup-error" role="alert" hidden></p>
+    <button class="primary" id="submit">채널 찾기</button>
+    <button type="button" id="cancel" hidden>취소</button>
+  </form>
+  <div id="pick" hidden>
+    <h2>내 채널을 골라 주세요</h2>
+    <ul id="candidates"></ul>
+  </div>
+  <details>
+    <summary>API 키 만드는 방법</summary>
+    <ol>
+      <li>console.cloud.google.com 에 접속해 로그인합니다.</li>
+      <li>위쪽 프로젝트 메뉴에서 새 프로젝트를 만듭니다. 이미 있으면 그대로 씁니다.</li>
+      <li>검색창에 YouTube Data API v3 를 입력해 연 뒤 "사용"을 누릅니다.</li>
+      <li>"사용자 인증 정보"에서 "사용자 인증 정보 만들기", "API 키"를 차례로 누릅니다.</li>
+      <li>API 제한에서 YouTube Data API v3 만 선택합니다.</li>
+      <li>만들어진 키를 복사해 위 칸에 붙여넣습니다.</li>
+    </ol>
+  </details>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
