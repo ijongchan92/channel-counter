@@ -79,7 +79,7 @@ try {
   await page.clock.setFixedTime(new Date('2026-12-27T00:01:00+09:00'));
   views += 5; await page.click('#refresh'); await until('views-delta', '오늘 +0'); step('날짜가 바뀌면 증가량 초기화');
 
-  await page.click('#open-settings'); await page.click('#cancel'); await until('views', '1,235,778'); step('설정 취소');
+  await page.click('#open-settings'); assert.match(await page.getAttribute('#widget-link', 'href'), /^intent:\/\/connect#Intent;/); if (shots) await page.screenshot({ path: shots + '/settings.png', fullPage: true }); await page.click('#cancel'); await until('views', '1,235,778'); step('설정 취소');
   const cached = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)))).flat());
   assert.ok(cached.length && !cached.some((u) => u.includes('googleapis'))); step('키와 수치가 캐시에 없음');
   assert.deepEqual(problems, []);

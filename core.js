@@ -95,3 +95,12 @@ export function nextBaseline(old, date, { views, subs }) {
   if (!old || old.date !== date) return { date, views, subs };
   return { date, views: old.views ?? views, subs: old.subs ?? subs };
 }
+
+// 안드로이드 위젯 앱에 넘기는 연결 정보 (base64url JSON)
+export function widgetCode({ id, title, key }) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ id, title, key }));
+  return btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+// package를 지정해 다른 앱이 키를 가로채지 못하게 한다.
+export const widgetLink = (config) =>
+  `intent://connect#Intent;scheme=channelcounter;package=io.github.ijongchan92.channelcounter;S.code=${widgetCode(config)};end`;

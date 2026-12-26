@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseChannel, findChannels, loadStats, nextBaseline, localDate } from '../core.js';
+import { parseChannel, findChannels, loadStats, nextBaseline, localDate, widgetCode, widgetLink } from '../core.js';
 
 const ID = 'UC' + 'a'.repeat(22);
 const res = (body, status = 200) => ({ ok: status < 400, status, json: async () => body });
@@ -58,4 +58,11 @@ test('baseline holds within a day and resets on the next', () => {
   assert.deepEqual(nextBaseline(b, '2026-12-26', { views: 20, subs: 3 }), { date: '2026-12-26', views: 10, subs: 3 });
   assert.deepEqual(nextBaseline(b, '2026-12-27', { views: 30, subs: 4 }), { date: '2026-12-27', views: 30, subs: 4 });
   assert.equal(localDate(new Date(2026, 0, 2, 0, 5)), '2026-01-02');
+});
+test('widget code round-trips Korean and stays link-safe', () => {
+  const c = { id: ID, title: '동네 채널 >>>???', key: 'K_-1' };
+  const code = widgetCode(c);
+  assert.match(code, /^[\w-]+$/);
+  assert.deepEqual(JSON.parse(Buffer.from(code, 'base64url').toString()), c);
+  assert.ok(widgetLink(c).includes('package=io.github.ijongchan92.channelcounter;S.code=' + code + ';end'));
 });

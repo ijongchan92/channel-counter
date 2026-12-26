@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
+    android:background="@drawable/widget_bg" android:paddingStart="16dp" android:paddingEnd="8dp"
+    android:paddingTop="4dp" android:paddingBottom="8dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:gravity="center_vertical">
+        <TextView android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/app_name" android:textColor="@color/ink" android:textStyle="bold" android:textSize="14sp"
+            android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="@color/soft" android:textSize="12sp" android:maxLines="1" android:paddingStart="8dp" android:paddingEnd="0dp" />
+        <ImageView android:id="@+id/refresh" android:layout_width="40dp" android:layout_height="36dp" android:scaleType="center"
+            android:src="@drawable/ic_refresh" android:contentDescription="@string/refresh" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:baselineAligned="false">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3"
+            android:orientation="vertical" android:gravity="center_vertical" android:paddingEnd="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/views"
+                android:textColor="@color/soft" android:textSize="12sp" android:maxLines="1" />
+            <TextView android:id="@+id/views" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="–"
+                android:gravity="center_vertical" android:textColor="@color/ink" android:textStyle="bold" android:maxLines="1"
+                android:includeFontPadding="false" android:fontFeatureSettings="tnum"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11sp" android:autoSizeMaxTextSize="40sp" />
+            <TextView android:id="@+id/views_delta" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/up" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"
+            android:orientation="vertical" android:gravity="center_vertical" android:paddingEnd="8dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/subs"
+                android:textColor="@color/soft" android:textSize="12sp" android:maxLines="1" />
+            <TextView android:id="@+id/subs" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="–"
+                android:gravity="center_vertical" android:textColor="@color/ink" android:textStyle="bold" android:maxLines="1"
+                android:includeFontPadding="false" android:fontFeatureSettings="tnum"
+                android:autoSizeTextType="uniform" android:autoSizeMinTextSize="11sp" android:autoSizeMaxTextSize="40sp" />
+            <TextView android:id="@+id/subs_delta" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/up" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -36,3 +36,5 @@ input { width: 100%; padding: 0 .75rem; margin-top: .25rem; background: transpar
 details { margin-top: 2rem; }
 summary { min-height: 3rem; display: flex; align-items: center; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 ol { padding-left: 1.4rem; display: grid; gap: .5rem; }
+#widget { margin-top: 2rem; }
+.row { display: flex; align-items: center; width: 100%; min-height: 3rem; padding: 0; color: inherit; font-weight: 600; text-align: left; text-decoration: none; border-bottom: 1px solid var(--line); }

@@ -1,4 +1,4 @@
-import { findChannels, loadStats, nextBaseline, localDate } from './core.js';
+import { findChannels, loadStats, nextBaseline, localDate, widgetCode, widgetLink } from './core.js';
 
 const INTERVAL = 60_000;
 const $ = (id) => document.getElementById(id);
@@ -99,6 +99,9 @@ function showSetup() {
   const hinted = new URLSearchParams(location.hash.slice(1)).get('ch');
   $('channel').value = config?.title ?? hinted ?? '';
   $('key').value = config?.key ?? '';
+  $('widget').hidden = !config;
+  $('widget-copy').textContent = '연결 코드 복사';
+  if (config) $('widget-link').href = widgetLink(config);
 }
 
 function connect(channel, key) {
@@ -140,6 +143,14 @@ $('form').addEventListener('submit', async (ev) => {
     showError($('setup-error'), e.message);
   } finally {
     $('submit').disabled = false;
+  }
+});
+$('widget-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(widgetCode(config));
+    $('widget-copy').textContent = '복사했습니다';
+  } catch {
+    $('widget-copy').textContent = '복사하지 못했습니다. 다시 눌러 주세요.';
   }
 });
 $('cancel').addEventListener('click', showStats);
